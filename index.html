@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cafegraal — Script d'appel v9.2</title>
+<title>Cafegraal — Script d'appel v9.3</title>
 <style>
   :root {
     --bg: #0f172a; --card: #1e293b; --text: #f1f5f9;
@@ -14,7 +14,7 @@
     font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg); color: var(--text);
     line-height: 1.55; font-size: 17px;
-    max-width: 760px; margin: 0 auto; padding: 12px;
+    max-width: 1100px; margin: 0 auto; padding: 12px;
   }
   h1 { font-size: 20px; padding: 10px 4px 2px; color: var(--accent); }
   .sub { color: var(--muted); font-size: 13px; padding: 0 4px 12px; }
@@ -71,6 +71,14 @@
   .overlay .say { font-size: 21px; }
   .overlay .alt { font-size: 17px; }
 
+  /* ===== Layout 2 colonnes sur grand écran : cartes épinglées à droite ===== */
+  @media (min-width: 900px) {
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+    .col-obj { position: sticky; top: 12px; }
+    .col-obj .section-title { margin-top: 10px; }
+    .col-obj .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (max-width: 480px) {
     body { font-size: 16px; }
     .say, .quest { font-size: 17px; }
@@ -82,57 +90,64 @@
 <body>
 
 <h1>☕ Cafegraal — Script d'appel</h1>
-<div class="sub">v9.2 · Version courte ~30 s · Objectif : le RDV 15 min · Jamais vendre · Deux dates, puis silence 6 s</div>
+<div class="sub">v9.3 · Version courte ~30 s · Objectif : le RDV 15 min · Jamais vendre · Deux dates, puis silence 6 s</div>
 
-<!-- ================= SCRIPT ================= -->
-<div class="block">
-  <h2>Accroche — 13 s, puis silence</h2>
-  <p class="say">« Bonjour {{firstName}}, Sofiane de Cafegraal. Je vous ai écrit il y a quelques jours, l'avez-vous reçu ? » <i>(micro-pause)</i> « C'est un appel pro, pour votre hôtel — vous m'accordez une petite minute ? »</p>
-  <p class="alt"><b>S'il dit « oui » :</b> « Parfait. C'est un appel pro, pour votre hôtel. »</p>
-  <p class="alt"><b>S'il dit « non » :</b> « Pas de souci, il a dû se perdre — c'est d'ailleurs pour ça que je préfère vous appeler. »</p>
-  <p class="alt"><b>S'il dit « je ne sais pas » :</b> « Pas de problème, je vous redonne un peu de contexte. »</p>
-</div>
-<div class="block">
-  <h2>Intérêt</h2>
-  <p class="say">« J'ai cofondé Cafegraal : capsules biodégradables compatibles Nespresso. Ce qu'on remarque en 6 ans, c'est que les classements hôteliers sont exigeants sur l'écologie — et les capsules de café en aluminium tombent directement dedans. »</p>
-</div>
-<div class="block">
-  <h2>Désir</h2>
-  <p class="say">« Beaucoup de nos clients, parmi des hôtels du groupe Accor, sont passés à une capsule biodégradable — et en plus de ça, avec des économies à la clé. »</p>
-</div>
-<div class="block">
-  <h2 class="vert">Action — la question magique</h2>
-  <p class="say">« Qu'est-ce que ça pourrait représenter pour votre hôtel ? 15 minutes en visio pour le chiffrer ensemble. »</p>
-  <p class="alt"><b>Si oui :</b> « Mardi ou jeudi ? »</p>
-  <p class="note">Puis : silence. Jusqu'à 6 secondes. Celui qui parle en premier a perdu.</p>
-</div>
-<div class="block">
-  <h2>Réserve — si « comment ça, le classement ? »</h2>
-  <p class="say">« Depuis la réforme du classement hôtelier en 2022, les critères de développement durable sont passés de 13 à 27, dont 12 obligatoires — notamment sur les déchets : réduction des déchets et tri à disposition de la clientèle. La capsule en chambre entre directement dans ce chapitre. »</p>
-</div>
-<div class="block">
-  <h2>Réserve — si « ça représente combien ? » / « un exemple ? »</h2>
-  <p class="say">« La Maison Sibuet, par exemple : leur capsule coûtait 0,37 € avant. Avec nous, elle est à 0,329 €. Sur leurs 70 000 capsules par an, ça fait environ 2 900 € d'économisés à l'échelle du groupe — et leur capsule est biodégradable. »</p>
-</div>
-<div class="rule">Refus net → tag « ne plus relancer », sortie de séquence. RDV → tag « Ok Cold Call » + push HubSpot.</div>
+<div class="layout">
+<div class="col-script">
 
-<!-- ================= OBJECTIONS : CARTES ================= -->
-<div class="section-title">Objections — toucher une carte</div>
-<div class="grid">
-  <div class="card-btn" data-obj="reflechir">🤔 Réfléchir</div>
-  <div class="card-btn" data-obj="temps">⏱️ Pas le temps</div>
-  <div class="card-btn" data-obj="email">✉️ Email</div>
-  <div class="card-btn" data-obj="fournisseur">🤝 Fournisseur</div>
-  <div class="card-btn" data-obj="interesse">🚫 Pas intéressé</div>
-  <div class="card-btn" data-obj="cher">💰 Trop cher</div>
-  <div class="card-btn" data-obj="green">🌱 Greenwashing</div>
-  <div class="card-btn" data-obj="clients">🙄 Clients s'en fichent</div>
-  <div class="card-btn" data-obj="associe">👥 Associé</div>
-  <div class="card-btn" data-obj="rappeler">🔁 Rappeler + tard</div>
-  <div class="card-btn" data-obj="capsules">☕ Pas de capsules</div>
-  <div class="card-btn" data-obj="numero">📞 Mon numéro ?</div>
-  <div class="card-btn" data-obj="etoiles">⭐ Pas classé</div>
-  <div class="card-btn" data-obj="gate">🛎️ Standard</div>
+  <div class="block">
+    <h2>Accroche — 13 s, puis silence</h2>
+    <p class="say">« Bonjour {{firstName}}, Sofiane de Cafegraal. Je vous ai écrit il y a quelques jours, l'avez-vous reçu ? » <i>(micro-pause)</i> « C'est un appel pro, pour votre hôtel — vous m'accordez une petite minute ? »</p>
+    <p class="alt"><b>S'il dit « oui » :</b> « Parfait. C'est un appel pro, pour votre hôtel. »</p>
+    <p class="alt"><b>S'il dit « non » :</b> « Pas de souci, il a dû se perdre — c'est d'ailleurs pour ça que je préfère vous appeler. »</p>
+    <p class="alt"><b>S'il dit « je ne sais pas » :</b> « Pas de problème, je vous redonne un peu de contexte. »</p>
+  </div>
+  <div class="block">
+    <h2>Intérêt</h2>
+    <p class="say">« J'ai cofondé Cafegraal : capsules biodégradables compatibles Nespresso. Ce qu'on remarque en 6 ans, c'est que les classements hôteliers sont exigeants sur l'écologie — et les capsules de café en aluminium tombent directement dedans. »</p>
+  </div>
+  <div class="block">
+    <h2>Désir</h2>
+    <p class="say">« Beaucoup de nos clients, parmi des hôtels du groupe Accor, sont passés à une capsule biodégradable — et en plus de ça, avec des économies à la clé. »</p>
+  </div>
+  <div class="block">
+    <h2 class="vert">Action — la question magique</h2>
+    <p class="say">« Qu'est-ce que ça pourrait représenter pour votre hôtel ? 15 minutes en visio pour le chiffrer ensemble. »</p>
+    <p class="alt"><b>Si oui :</b> « Mardi ou jeudi ? »</p>
+    <p class="note">Puis : silence. Jusqu'à 6 secondes. Celui qui parle en premier a perdu.</p>
+  </div>
+  <div class="block">
+    <h2>Réserve — si « comment ça, le classement ? »</h2>
+    <p class="say">« Depuis la réforme du classement hôtelier en 2022, les critères de développement durable sont passés de 13 à 27, dont 12 obligatoires — notamment sur les déchets : réduction des déchets et tri à disposition de la clientèle. La capsule en chambre entre directement dans ce chapitre. »</p>
+  </div>
+  <div class="block">
+    <h2>Réserve — si « ça représente combien ? » / « un exemple ? »</h2>
+    <p class="say">« La Maison Sibuet, par exemple : leur capsule coûtait 0,37 € avant. Avec nous, elle est à 0,329 €. Sur leurs 70 000 capsules par an, ça fait environ 2 900 € d'économisés à l'échelle du groupe — et leur capsule est biodégradable. »</p>
+  </div>
+  <div class="rule">Refus net → tag « ne plus relancer », sortie de séquence. RDV → tag « Ok Cold Call » + push HubSpot.</div>
+
+</div>
+<div class="col-obj">
+
+  <div class="section-title">Objections — toucher une carte</div>
+  <div class="grid">
+    <div class="card-btn" data-obj="reflechir">🤔 Réfléchir</div>
+    <div class="card-btn" data-obj="temps">⏱️ Pas le temps</div>
+    <div class="card-btn" data-obj="email">✉️ Email</div>
+    <div class="card-btn" data-obj="fournisseur">🤝 Fournisseur</div>
+    <div class="card-btn" data-obj="interesse">🚫 Pas intéressé</div>
+    <div class="card-btn" data-obj="cher">💰 Trop cher</div>
+    <div class="card-btn" data-obj="green">🌱 Greenwashing</div>
+    <div class="card-btn" data-obj="clients">🙄 Clients s'en fichent</div>
+    <div class="card-btn" data-obj="associe">👥 Associé</div>
+    <div class="card-btn" data-obj="rappeler">🔁 Rappeler + tard</div>
+    <div class="card-btn" data-obj="capsules">☕ Pas de capsules</div>
+    <div class="card-btn" data-obj="numero">📞 Mon numéro ?</div>
+    <div class="card-btn" data-obj="etoiles">⭐ Pas classé</div>
+    <div class="card-btn" data-obj="gate">🛎️ Standard</div>
+  </div>
+
+</div>
 </div>
 
 <!-- ===== Overlays réponses ===== -->
